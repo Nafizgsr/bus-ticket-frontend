@@ -1,0 +1,13 @@
+:host {
+  display: block;
+  --illus-main: #0A956B;
+  --illus-dark: var(--primary-900);
+  --illus-darker: #073F35;
+  --illus-mid: var(--primary-700);
+}
+
+.bus-illustration {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}

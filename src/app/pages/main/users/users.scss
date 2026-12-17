@@ -1,0 +1,32 @@
+.container{
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.filter-layer{
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.inner-filter-layer{
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.inner-filter-layer input {
+  min-width: 320px;
+}
+
+:host ::ng-deep .filter-select .p-select-label,
+:host ::ng-deep .filter-select .p-select-label.p-placeholder {
+  color: var(--primary-600);
+  font-weight: 600;
+  font-size: 14px;
+}
+
+:host ::ng-deep .filter-select .p-select-dropdown {
+  display: none;
+}

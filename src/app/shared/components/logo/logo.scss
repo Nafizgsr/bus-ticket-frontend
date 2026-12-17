@@ -1,0 +1,58 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+
+  svg {
+    width: 55%;
+    height: 55%;
+  }
+}
+
+.logo-text {
+  font-weight: 700;
+}
+
+.logo--dark {
+  .logo-mark {
+    background: var(--color-primary);
+    color: #ffffff;
+  }
+
+  .logo-text {
+    color: var(--text-primary);
+  }
+}
+
+.logo--light {
+  .logo-mark {
+    background: var(--primary-500);
+    color: var(--primary-900);
+  }
+
+  .logo-text {
+    color: #ffffff;
+  }
+}
+
+.logo--sm {
+  .logo-mark { width: 28px; height: 28px; border-radius: 8px; }
+  .logo-text { font-size: 16px; }
+}
+
+.logo--md {
+  .logo-mark { width: 36px; height: 36px; }
+  .logo-text { font-size: 19px; }
+}
+
+.logo--lg {
+  .logo-mark { width: 48px; height: 48px; border-radius: 12px; }
+  .logo-text { font-size: 24px; }
+}

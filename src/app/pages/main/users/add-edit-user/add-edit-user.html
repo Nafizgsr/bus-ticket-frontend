@@ -1,0 +1,43 @@
+<p-dialog [(visible)]="visible" [modal]="true" [draggable]="false" [resizable]="false" header="Add user" styleClass="user-dialog" [style]="{ width: '600px' }" [breakpoints]="{ '640px': '95vw' }">
+  <div class="form-div">
+    <div class="form-grid">
+      <div class="form-input-div">
+        <label for="fullName" class="form-label">Full name</label>
+        <input id="fullName" type="text" placeholder="User Name" pInputText/>
+      </div>
+      <div class="form-input-div">
+        <label for="phone" class="form-label">Phone</label>
+        <input id="phone" type="text" placeholder="01XXXXXXXXX" pInputText/>
+      </div>
+      <div class="form-input-div">
+        <label for="email" class="form-label">Email</label>
+        <input id="email" type="text" placeholder="user@example.com" pInputText/>
+      </div>
+      <div class="form-input-div">
+        <label for="gender" class="form-label">Gender</label>
+        <p-select inputId="gender" [options]="['Male', 'Female', 'Other']" placeholder="Select gender" [fluid]="true" />
+      </div>
+      <div class="form-input-div">
+        <label for="role" class="form-label">Role</label>
+        <p-select inputId="role" [options]="[]" placeholder="Select role" [fluid]="true" />
+      </div>
+      <div class="form-input-div">
+        <label for="operator" class="form-label">Operator</label>
+        <p-select inputId="operator" [options]="[]" placeholder="Only for operator staff" [fluid]="true" />
+      </div>
+      <div class="form-input-div">
+        <label for="pwd" class="form-label">Temporary password</label>
+        <input id="pwd" type="password" placeholder="••••••••" pInputText/>
+      </div>
+    </div>
+    <div class="active-row">
+      <p-toggleswitch inputId="isActive" />
+      <label for="isActive">Active</label>
+    </div>
+  </div>
+
+  <ng-template #footer>
+    <p-button label="Cancel" severity="secondary" [outlined]="true" (onClick)="visible.set(false)" />
+    <p-button label="Save User" styleClass="btn-primary" />
+  </ng-template>
+</p-dialog>

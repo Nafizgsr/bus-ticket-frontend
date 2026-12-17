@@ -1,0 +1,34 @@
+<div class="layout">
+    <div class="side-bar">
+      <app-logo variant="light" />
+      <p class="role-name">
+        OPERATOR ADMIN
+      </p>
+      <div class="menues">
+        <ul>
+          @if (sidebarLoading()) {
+            @for (i of [1,2,3,4,5,6]; track i) {
+              <li class="menu-skeleton">
+                <p-skeleton width="228px" height="44px" borderRadius="8px" />
+              </li>
+            }
+          } @else {
+            @for (menu of menues(); track menu.id) {
+              <li>
+                <a [routerLink]="menu.route" routerLinkActive="active">
+                  <i [class]="menu.icon"></i>
+                  {{ menu.label }}
+                </a>
+              </li>
+            }
+          }
+        </ul>
+      </div>
+    </div>
+    <div class="inner-layout">
+      <app-top-bar/>
+      <div class="content">
+        <router-outlet/>
+      </div>
+    </div>
+  </div>

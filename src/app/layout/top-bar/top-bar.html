@@ -1,0 +1,38 @@
+<div class="container">
+  <p class="route">
+    {{routeName()}}
+  </p>
+  <div class="action-container">
+    <p-iconfield iconPosition="left">
+      <p-inputicon styleClass="pi pi-search" />
+      <input type="text" pInputText placeholder="Search" />
+    </p-iconfield>
+    <p-overlaybadge [value]="3" severity="danger">
+      <p-button icon="pi pi-bell" severity="secondary" [outlined]="true" styleClass="icon-btn" />
+    </p-overlaybadge>
+    <span class="divider"></span>
+    <div class="user-info">
+      <div class="user-icon">
+        <p>{{ userInitials() }}</p>
+      </div>
+      <div class="user-details">
+        <p class="details-header">{{ userName() }}</p>
+        <a class="details-sub-header" (click)="onLogout()">Logout</a>
+      </div>
+      <p-button icon="pi pi-sign-out" severity="secondary" [outlined]="true" styleClass="icon-btn" class="mobile-logout" (onClick)="onLogout()" />
+    </div>
+  </div>
+</div>
+<p-dialog [(visible)]="logoutVisible" [modal]="true" [closable]="false" [draggable]="false" [resizable]="false" [showHeader]="false" [focusOnShow]="false" styleClass="confirm-dialog">
+  <div class="confirm-body">
+    <div class="confirm-icon">
+      <i class="pi pi-sign-out"></i>
+    </div>
+    <p class="confirm-title">Log out?</p>
+    <p class="confirm-text">You’ll need to sign in again to access your account.</p>
+    <div class="confirm-actions">
+      <p-button label="Cancel" severity="secondary" [outlined]="true" [fluid]="true" (onClick)="logoutVisible = false" />
+      <p-button label="Log out" severity="danger" [fluid]="true" (onClick)="confirmLogout()" />
+    </div>
+  </div>
+</p-dialog>

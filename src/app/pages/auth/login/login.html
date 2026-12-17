@@ -1,0 +1,148 @@
+<div class="container">
+  <div class="container-left">
+    <app-logo variant="light" />
+    <div class="hero-text">
+      <app-hero-logo/>
+      <p class="ht-header">
+        Book your bus seat in under a minute.
+      </p>
+      <p class="ht-sub-header">
+        Search routes across the country, pick your exact seat, pay with bKash or card, and get your e-ticket instantly.
+      </p>
+    </div>
+    <div class="features">...</div>
+  </div>
+  <div class="container-right">
+    <div class="card">
+        <p class="header">
+          @if (view() === 'login') {
+            Welcome back
+          } @else if (view() === 'forgot') {
+            Forgot password?
+          } @else if (view() === 'register') {
+            Create account
+          }@else if (view() === 'reset-pass') {
+            Set a new password
+          }@else if (view() === 'varify-code') {
+            Verify your phone
+          }
+        </p>
+        @if (view() !== 'forgot') {
+          <p class="sub-header">
+            @if (view() === 'login') {
+              Sign in to your account
+            }@else if (view() === 'register') {
+              Book tickets faster with an account
+            }@else if (view() === 'reset-pass') {
+              Use at least 6 characters.
+            }@else if (view() === 'varify-code') {
+              We sent a 6-digit code to 017XXXXXXXX
+            }
+          </p>
+        }
+        @if (view() == 'login') {
+          <div class="form-div" [formGroup]="loginForm">
+            <div class="form-input-div">
+              <label for="user" class="form-label">Email or Phone</label>
+              <input id="user" type="text" formControlName="emailOrPhone" placeholder="Email or Phone" pInputText/>
+              @if (loginForm.get('emailOrPhone')?.touched && loginForm.get('emailOrPhone')?.errors?.['required']) {
+                <small class="error">Email or phone is required</small>
+              }
+              @if (loginForm.get('emailOrPhone')?.touched && loginForm.get('emailOrPhone')?.errors?.['pattern']) {
+                <small class="error">Enter a valid email or phone number</small>
+              }
+            </div>
+            <div class="form-input-div">
+              <label for="pwd" class="form-label">Password</label>
+              <input id="pwd" type="password" formControlName="password" pInputText/>
+              @if (loginForm.get('password')?.touched && loginForm.get('password')?.errors?.['minlength']) {
+                <small class="error">Password must be at least 6 characters</small>
+              }
+            </div>
+            <div class="sup-form-1">
+              <a (click)="setView('forgot')">Forgot password?</a>
+            </div>
+            <p-button label="Login" [loading]="loginLoading()" (onClick)="onLogin()" [fluid]="true" styleClass="btn-primary" />
+            <div class="sup-form-2">
+              <a (click)="setView('register')">Don’t have an account? Register</a>
+            </div>
+          </div>
+        }
+        @else if (view() == 'forgot') {
+          <div class="form-div">
+            <div class="form-input-div">
+              <label for="forgot" class="form-label">Email or Phone</label>
+              <input id="forgot" type="text"  placeholder="Email or Phone" pInputText/>
+            </div>
+            <p-button label="Send Reset Code" type="submit" [fluid]="true" styleClass="btn-primary" />
+            <div class="sup-form-3">
+              <a (click)="setView('login')">← Back to Login</a>
+            </div>
+          </div>
+        }
+        @else if (view() == 'reset-pass') {
+          <div class="form-div">
+            <div class="form-input-div">
+              <label for="code" class="form-label">Reset Code</label>
+              <input id="code" type="text" max="6"  placeholder="6 digit code" pInputText/>
+            </div>
+            <div class="form-input-div">
+              <label for="npwd" class="form-label">New Password</label>
+              <input id="npwd" type="password" pInputText/>
+            </div>
+            <div class="form-input-div">
+              <label for="cpwd" class="form-label">Confirm new password</label>
+              <input id="cpwd" type="password" pInputText/>
+            </div>
+            <p-button label="Reset Password" type="submit" [fluid]="true" styleClass="btn-primary" />
+            <div class="sup-form-3">
+              <a (click)="setView('login')">← Back to Login</a>
+            </div>
+          </div>
+        }
+        @else if (view() == 'register') {
+          <div class="form-div">
+            <div class="form-input-div">
+              <label for="name" class="form-label">Full Name</label>
+              <input id="name" type="text"  placeholder="Enter your name" pInputText/>
+            </div>
+            <div class="form-input-div">
+              <label for="phone" class="form-label">Phone</label>
+              <input id="phone" type="text"  placeholder="01XXXXXXXXX" pInputText/>
+            </div>
+            <div class="form-input-div">
+              <label for="email" class="form-label">Email</label>
+              <input id="email" type="text"  placeholder="you@example.com" pInputText/>
+            </div>
+            <div class="form-input-div">
+              <label for="gender" class="form-label">Gender</label>
+              <p-select [options]="genders" placeholder="Select gender" [fluid]="true" />
+            </div>
+            <div class="form-input-div">
+              <label for="pwd" class="form-label">Password</label>
+              <input id="pwd" type="password" pInputText/>
+            </div>
+            <div class="form-input-div">
+              <label for="cpwd" class="form-label">Confirm Password</label>
+              <input id="cpwd" type="password" pInputText/>
+            </div>
+            <p-button label="Create Account" type="submit" [fluid]="true" styleClass="btn-primary" />
+            <div class="sup-form-3">
+              <a (click)="setView('login')">← Back to Login</a>
+            </div>
+          </div>
+        }
+        @else if (view() == 'varify-code') {
+          <div class="form-div">
+            <div class="form-input-div otp">
+              <p-inputotp [length]="6" [integerOnly]="true"/>
+            </div>
+            <div class="sup-form-2">
+              <p>Resend code in 00:45</p>
+            </div>
+            <p-button label="Varify" type="submit" [fluid]="true" styleClass="btn-primary" />
+          </div>
+        }
+    </div>
+  </div>
+</div>

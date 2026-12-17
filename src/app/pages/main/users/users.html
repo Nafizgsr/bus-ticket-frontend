@@ -1,0 +1,59 @@
+<div class="container">
+  <div class="filter-layer">
+    <div class="inner-filter-layer">
+      <input type="text" placeholder="Search by name, email or phone" pInputText (input)="dt.filterGlobal($any($event.target).value, 'contains')"/>
+      <p-select placeholder="All roles" styleClass="filter-select"/>
+      <p-select placeholder="All status" styleClass="filter-select"/>
+    </div>
+    <p-button label="+ Add User" (onClick)="onAdd()"/>
+  </div>
+  <div class="table">
+    <p-table
+    #dt
+    [value]="users()"
+    [lazy]="true" (onLazyLoad)="loadTable($event)"
+    [totalRecords]="totalRecords()"
+    [rows]="rows()"
+    [first]="first()"
+    [loading]="loading()"
+    [paginator]="true"
+    [showFirstLastIcon]="false"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Showing {first}–{last} of {totalRecords}"
+    [tableStyle]="{'min-width': '50rem'}">
+      <ng-template #header>
+        <tr>
+          <th>Name</th>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Actions</th>
+        </tr>
+      </ng-template>
+      <ng-template #body let-user>
+        <tr>
+          <td>{{ user.fullName }}</td>
+          <td>{{ user.email }}</td>
+          <td>{{ user.phoneNumber }}</td>
+          <td><p-tag [value]="user.role" severity="info" /></td>
+          <td><p-tag [value]="user.isLocked ? 'Locked' : user.isActive ? 'Active' : 'Inactive'" [severity]="user.isLocked ? 'danger' : user.isActive ? 'success' : 'secondary'" /></td>
+          <td>
+            <div class="table-actions">
+              @if (user.isLocked) {
+                <a class="action-primary">Unlock</a>
+              } @else {
+                <a class="action-primary">Edit</a>
+                @if (user.role !== 'SuperAdmin') {
+                  <a class="action-danger">{{ user.isActive ? 'Deactivate' : 'Activate' }}</a>
+                  <a class="action-danger">{{ user.isActive ? 'Deactivate' : 'Activate' }}</a>
+                }
+              }
+            </div>
+          </td>
+        </tr>
+      </ng-template>
+    </p-table>
+  </div>
+</div>
+<app-add-edit-user [(visible)]="dialogVisible"/>

@@ -1,0 +1,108 @@
+.form-div{
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.form-input-div{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--gray-700);
+}
+
+.form-input-div input{
+  width: 100%;
+}
+
+.form-label{
+  font-style: normal;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 16px;
+  color: var(--gray-700);
+}
+
+@media (max-width: 576px) {
+  .form-label{
+    font-size: 12px;
+    line-height: 15px;
+  }
+}
+
+.active-row{
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-weight: 500;
+  font-size: 14px;
+  color: var(--gray-900);
+}
+
+:host ::ng-deep .user-dialog {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+:host ::ng-deep .user-dialog .p-dialog-header {
+  padding: 24px 24px 20px;
+}
+
+:host ::ng-deep .user-dialog .p-dialog-title {
+  font-weight: 700;
+  font-size: 20px;
+  color: var(--gray-900);
+}
+
+:host ::ng-deep .user-dialog .p-dialog-content {
+  padding: 0 24px 24px;
+}
+
+:host ::ng-deep .user-dialog .p-dialog-footer {
+  background: var(--gray-50);
+  border-top: 1px solid var(--border-color);
+  padding: 16px 24px;
+  gap: 12px;
+}
+
+:host ::ng-deep .user-dialog .p-dialog-footer .p-button {
+  min-width: 104px;
+  height: 44px;
+  font-weight: 600;
+}
+
+@media (max-width: 576px) {
+  .form-grid{
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .form-div{
+    gap: 16px;
+  }
+
+  :host ::ng-deep .user-dialog .p-dialog-header {
+    padding: 20px 16px 16px;
+  }
+
+  :host ::ng-deep .user-dialog .p-dialog-content {
+    padding: 0 16px 20px;
+  }
+
+  :host ::ng-deep .user-dialog .p-dialog-footer {
+    padding: 12px 16px;
+  }
+
+  :host ::ng-deep .user-dialog .p-dialog-footer .p-button {
+    flex: 1;
+  }
+}
